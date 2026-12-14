@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRENDY FASHION | ហាងលក់សម្លៀកបំពាក់</title>
+<style>
+:root{--ink:#171717;--gold:#b89555;--cream:#f7f4ee;--muted:#777}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Khmer",sans-serif;color:var(--ink);background:#fff}
+header{background:#111;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:22px;letter-spacing:2px;font-weight:700}.brand span{color:#d6b779}
+nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{background:linear-gradient(120deg,#171717,#45413b);color:white;padding:75px 8%;text-align:center}
+.hero small{color:#d6b779;letter-spacing:3px}.hero h1{font-size:clamp(34px,6vw,60px);margin:15px 0}.hero p{color:#e6e1d8}
+.btn{display:inline-block;background:var(--gold);color:#111;padding:12px 22px;text-decoration:none;border:0;cursor:pointer;font-weight:bold;margin-top:12px}
+section{padding:48px 7%}.heading{text-align:center;margin-bottom:28px}.heading h2{margin-bottom:8px}.heading p{color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.product{border:1px solid #eee;padding:14px;background:white}.photo{height:210px;background:linear-gradient(135deg,#e8e2d8,#c9bda9);display:flex;align-items:center;justify-content:center;color:#6d6253;font-size:14px}
+.product h3{margin:14px 0 6px}.price{color:#9a773d;font-weight:bold}.product button{width:100%;padding:11px;background:#171717;color:white;border:0;cursor:pointer;margin-top:10px}
+.info{background:var(--cream)}.paybox{max-width:650px;margin:auto;background:white;padding:22px;border:1px solid #e8e1d5;text-align:center}.qrplaceholder{border:2px dashed #c9bda9;padding:35px;color:#777;margin:15px auto;max-width:250px}
+footer{background:#111;color:#ddd;padding:28px 7%;text-align:center;font-size:14px}
+@media(max-width:600px){nav a{margin-left:8px}.hero{padding:55px 6%}}
+</style></head>
+<body>
+<header><div class="brand">TRENDY <span>FASHION</span></div><nav><a href="#home">ទំព័រដើម</a><a href="#products">ផលិតផល</a><a href="#payment">ការទូទាត់</a></nav></header>
+<div class="hero" id="home"><small>MODERN &amp; LUXURY</small><h1>ស្ទីលថ្មី សម្រាប់អ្នក</h1><p>សូមស្វាគមន៍មកកាន់ TRENDY FASHION</p><a class="btn" href="#products">មើលផលិតផល</a></div>
+<section id="products"><div class="heading"><h2>ផលិតផលរបស់យើង</h2><p>ជ្រើសរើសម៉ូដដែលអ្នកចូលចិត្ត</p></div><div class="products" id="product-list"></div></section>
+<section class="info" id="payment"><div class="heading"><h2>ការទូទាត់ និងការកម្មង់</h2><p>បង់ប្រាក់ពេលទទួលទំនិញ ឬតាម KHQR</p></div><div class="paybox"><h3>Cash on Delivery (COD)</h3><p>អាចបង់ប្រាក់ពេលទទួលទំនិញបាន</p><h3>ACLEDA / KHQR</h3><div class="qrplaceholder">ដាក់រូប KHQR របស់ហាងនៅទីនេះ</div><p>សូមទាក់ទងហាងដើម្បីទទួល QR សម្រាប់ទូទាត់។</p><a class="btn" href="https://t.me/pu_poy" target="_blank" rel="noopener">ទាក់ទងតាម Telegram</a></div></section>
+<footer>© 2026 TRENDY FASHION · Telegram: @pu_poy</footer>
+<script>
+const products=[
+ {name:"អាវម៉ូដថ្មី",price:"$12.00",desc:"ស្ទីលទាន់សម័យ"},
+ {name:"ខោម៉ូដស្អាត",price:"$15.00",desc:"ស្រួលពាក់ប្រចាំថ្ងៃ"},
+ {name:"ឈុតសម្លៀកបំពាក់",price:"$22.00",desc:"រូបរាងទាន់សម័យ"}
+];
+const list=document.getElementById('product-list');
+products.forEach(p=>{const el=document.createElement('article');el.className='product';el.innerHTML=`<div class="photo">TRENDY FASHION</div><h3>${p.name}</h3><div class="price">${p.price}</div><p>${p.desc}</p><button type="button">កម្មង់តាម Telegram</button>`;el.querySelector('button').onclick=()=>{const msg=`សួស្តី! ខ្ញុំចង់កម្មង់ ${p.name} តម្លៃ ${p.price} ពី TRENDY FASHION។`;window.open('https://t.me/pu_poy?text='+encodeURIComponent(msg),'_blank')};list.appendChild(el)});
+</script></body></html>

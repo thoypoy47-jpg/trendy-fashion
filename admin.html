@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="km"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TRENDY FASHION Admin</title>
+<style>body{font-family:Arial,"Noto Sans Khmer",sans-serif;background:#f7f4ee;margin:0;padding:25px;color:#222}.wrap{max-width:760px;margin:auto;background:white;padding:25px;border:1px solid #ddd}input,textarea{display:block;width:100%;padding:11px;margin:8px 0 15px;border:1px solid #ccc}button{background:#171717;color:white;padding:11px 18px;border:0;cursor:pointer}.note{background:#fff3d9;padding:12px;border-left:4px solid #b89555}.item{border-bottom:1px solid #eee;padding:10px 0}</style></head>
+<body><div class="wrap"><h1>TRENDY FASHION — Admin</h1>
+<div class="note"><b>ចំណាំ៖</b> នេះជាទំព័រគំរូសម្រាប់សាកល្បងប៉ុណ្ណោះ។ វាមិនមានប្រព័ន្ធ Login សុវត្ថិភាព ឬ Database អនឡាញទេ។ ការផ្លាស់ប្ដូររក្សាទុកតែក្នុង Browser នេះប៉ុណ្ណោះ។ កុំប្រើសម្រាប់គ្រប់គ្រងហាងពិត មុនពេលភ្ជាប់ Backend សុវត្ថិភាព។</div>
+<h2>បន្ថែមផលិតផល (គំរូ)</h2><label>ឈ្មោះផលិតផល</label><input id="name" placeholder="ឈ្មោះផលិតផល"><label>តម្លៃ</label><input id="price" placeholder="$12.00"><label>ព័ត៌មានលម្អិត</label><textarea id="desc" placeholder="ព័ត៌មានផលិតផល"></textarea><button onclick="add()">បន្ថែម</button><h2>បញ្ជីផលិតផលដែលបានបន្ថែមក្នុង Browser នេះ</h2><div id="items"></div></div>
+<script>
+function render(){let a=JSON.parse(localStorage.getItem('tf_demo_products')||'[]');document.getElementById('items').innerHTML=a.map((p,i)=>`<div class="item"><b>${p.name}</b> — ${p.price}<br>${p.desc}<br><button onclick="del(${i})">លុប</button></div>`).join('')||'មិនទាន់មានផលិតផល';}
+function add(){let name=document.getElementById('name').value.trim(),price=document.getElementById('price').value.trim(),desc=document.getElementById('desc').value.trim();if(!name||!price){alert('សូមបញ្ចូលឈ្មោះ និងតម្លៃ');return}let a=JSON.parse(localStorage.getItem('tf_demo_products')||'[]');a.push({name,price,desc});localStorage.setItem('tf_demo_products',JSON.stringify(a));document.getElementById('name').value='';document.getElementById('price').value='';document.getElementById('desc').value='';render()}
+function del(i){let a=JSON.parse(localStorage.getItem('tf_demo_products')||'[]');a.splice(i,1);localStorage.setItem('tf_demo_products',JSON.stringify(a));render()}render();
+</script></body></html>
