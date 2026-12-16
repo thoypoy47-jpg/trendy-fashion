@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="km">
 <head>
@@ -6,156 +5,347 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRENDY FASHION Cambodia | ហាងលក់សម្លៀកបំពាក់ទាន់សម័យ</title>
 <meta name="description" content="TRENDY FASHION ហាងលក់សម្លៀកបំពាក់ទាន់សម័យ។ កម្មង់តាម Telegram និងទូទាត់តាម KHQR។">
-
 <style>
 :root{--ink:#171717;--gold:#b89555;--cream:#f7f4ee;--muted:#777}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,"Noto Sans Khmer",sans-serif;color:var(--ink);background:#fff}
-header{background:#111;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.brand{font-size:22px;letter-spacing:2px;font-weight:700}
+header{background:#111;color:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:22px;letter-spacing:2px;font-weight:700;white-space:nowrap}
 .brand span{color:#d6b779}
-nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
-.hero{background:linear-gradient(120deg,#171717,#45413b);color:white;padding:75px 8%;text-align:center}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px;padding:7px 8px}
+.hero{background:linear-gradient(120deg,#171717,#45413b);color:white;padding:65px 8%;text-align:center}
 .hero small{color:#d6b779;letter-spacing:3px}
 .hero h1{font-size:clamp(34px,6vw,60px);margin:15px 0}
 .hero p{color:#e6e1d8}
 .btn{display:inline-block;background:var(--gold);color:#111;padding:12px 22px;text-decoration:none;border:0;cursor:pointer;font-weight:bold;margin-top:12px}
-section{padding:48px 7%}
-.heading{text-align:center;margin-bottom:28px}
+section{padding:42px 6%}
+.heading{text-align:center;margin-bottom:24px}
 .heading h2{margin-bottom:8px}
 .heading p{color:var(--muted)}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.product{border:1px solid #eee;padding:14px;background:white}
+.category-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 24px}
+.category-tabs button{border:1px solid #c9b58f;background:white;color:#30291e;border-radius:22px;padding:9px 18px;cursor:pointer;font:inherit}
+.category-tabs button.active{background:#171717;color:white;border-color:#171717}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{border:1px solid #eee;padding:12px;background:white;min-width:0}
+.product-image-button{border:0;background:var(--cream);padding:0;width:100%;display:block;cursor:zoom-in}
 .photo{height:230px;width:100%;object-fit:contain;background:#f7f4ee;display:block}
-.product h3{margin:14px 0 6px}
+.product h3{margin:12px 0 6px;font-size:16px}
 .price{color:#9a773d;font-weight:bold}
-.product button{width:100%;padding:11px;background:#171717;color:white;border:0;cursor:pointer;margin-top:10px}
+.product-actions{display:grid;grid-template-columns:1fr;gap:7px;margin-top:10px}
+.order-button,.save-button{width:100%;padding:10px;background:#171717;color:white;border:0;cursor:pointer;font:inherit}
+.save-button{background:#fff;border:1px solid #b89555;color:#5e4826}
+.save-button.saved{background:#fff1f1;border-color:#d88;color:#a22}
+.gallery-hint{font-size:12px;color:#777;margin:6px 0 0;text-align:center}
 .info{background:var(--cream)}
 .paybox{max-width:650px;margin:auto;background:white;padding:22px;border:1px solid #e8e1d5;text-align:center}
 .qrimage{width:230px;max-width:100%;height:auto;display:block;margin:15px auto}
 footer{background:#111;color:#ddd;padding:28px 7%;text-align:center;font-size:14px}
-@media(max-width:600px){nav a{margin-left:8px}.hero{padding:55px 6%}}
+.empty{grid-column:1/-1;text-align:center;color:#777;padding:25px}
+/* Product photo viewer */
+.gallery-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1000;align-items:center;justify-content:center;padding:14px}
+.gallery-modal.open{display:flex}
+.gallery-box{position:relative;width:min(760px,100%);max-height:96vh;background:#fff;padding:14px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.gallery-close{position:absolute;right:10px;top:8px;border:0;background:#171717;color:#fff;border-radius:50%;width:38px;height:38px;font-size:25px;z-index:2;cursor:pointer}
+.gallery-image{width:100%;height:min(62vh,620px);object-fit:contain;background:#f7f4ee;touch-action:pan-y}
+.gallery-title{margin:3px 0;font-size:16px;text-align:center}
+.gallery-controls{display:flex;align-items:center;justify-content:center;gap:20px}
+.gallery-controls button{border:0;background:#171717;color:white;padding:9px 17px;font-size:18px;cursor:pointer}
+.gallery-count{font-size:13px;color:#555;min-width:55px;text-align:center}
+.gallery-actions{display:flex;gap:8px;width:100%;justify-content:center;flex-wrap:wrap}
+.gallery-actions button{border:0;padding:10px 14px;background:#171717;color:white;cursor:pointer;font:inherit}
+.gallery-actions button.secondary{background:#eee;color:#171717;border:1px solid #ddd}
+@media(max-width:600px){header{justify-content:center;text-align:center}nav{justify-content:center}nav a{font-size:12px;padding:6px 5px}.hero{padding:52px 5%}section{padding:36px 4%}.products{gap:9px}.product{padding:8px}.photo{height:210px}.product h3{font-size:14px}.gallery-modal{padding:7px}.gallery-box{padding:10px}.gallery-image{height:55vh}}
+@media(max-width:360px){.products{grid-template-columns:1fr}.photo{height:280px}}
 </style>
 </head>
-
 <body>
 <header>
-<div class="brand">TRENDY <span>FASHION</span></div>
-<nav>
-<a href="#home">ទំព័រដើម</a>
-<a href="#products">ផលិតផល</a>
-<a href="#payment">ការទូទាត់</a>
-</nav>
+  <div class="brand">TRENDY <span>FASHION</span></div>
+  <nav aria-label="ម៉ឺនុយមេ">
+    <a href="#home">ទំព័រដើម</a>
+    <a href="#products">ផលិតផល</a>
+    <a href="#products" id="savedNav">រូបដែលបានរក្សាទុក</a>
+    <a href="#payment">ការទូទាត់</a>
+  </nav>
 </header>
 
 <div class="hero" id="home">
-<small>MODERN &amp; LUXURY</small>
-<h1>ស្ទីលថ្មី សម្រាប់អ្នក</h1>
-<p>សូមស្វាគមន៍មកកាន់ TRENDY FASHION</p>
-<a class="btn" href="#products">មើលផលិតផល</a>
+  <small>MODERN &amp; LUXURY</small>
+  <h1>ស្ទីលថ្មី សម្រាប់អ្នក</h1>
+  <p>សូមស្វាគមន៍មកកាន់ TRENDY FASHION</p>
+  <a class="btn" href="#products">មើលផលិតផល</a>
 </div>
 
 <section id="products">
-<div class="heading">
-<h2>ផលិតផលរបស់យើង</h2>
-<p>ជ្រើសរើសម៉ូដដែលអ្នកចូលចិត្ត</p>
-</div>
-<div class="products" id="product-list">
-<p>កំពុងទាញយកផលិតផល...</p>
-</div>
+  <div class="heading">
+    <h2 id="productHeading">ផលិតផលរបស់យើង</h2>
+    <p>ចុចលើរូបភាព ដើម្បីពង្រីក និងអូសមើលរូបភាពផ្សេងៗ</p>
+  </div>
+  <div class="category-tabs" aria-label="ប្រភេទសម្លៀកបំពាក់">
+    <button type="button" class="active" data-category="all">ផលិតផលទាំងអស់</button>
+    <button type="button" data-category="men">ខោអាវបុរស</button>
+    <button type="button" data-category="women">ខោអាវនារី</button>
+  </div>
+  <div class="products" id="product-list">
+    <p class="empty">កំពុងទាញយកផលិតផល...</p>
+  </div>
 </section>
 
 <section class="info" id="payment">
-<div class="heading">
-<h2>ការទូទាត់ និងការកម្មង់</h2>
-<p>ទូទាត់តាម ACLEDA / KHQR</p>
-</div>
-<div class="paybox">
-<h3>ACLEDA / KHQR</h3>
-<img class="qrimage" src="./khqr.jpg" alt="TRENDY FASHION KHQR">
-<p>សូមស្កេន QR ដើម្បីទូទាត់ប្រាក់។</p>
-<p>បន្ទាប់ពីបង់ប្រាក់ សូមផ្ញើបង្កាន់ដៃមកហាងតាម Telegram។</p>
-<a class="btn" href="https://t.me/pu_poy" target="_blank" rel="noopener">ទាក់ទងតាម Telegram</a>
-</div>
+  <div class="heading">
+    <h2>ការទូទាត់ និងការកម្មង់</h2>
+    <p>ទូទាត់តាម ACLEDA / KHQR</p>
+  </div>
+  <div class="paybox">
+    <h3>ACLEDA / KHQR</h3>
+    <img class="qrimage" src="./khqr.jpg" alt="TRENDY FASHION KHQR">
+    <p>សូមស្កេន QR ដើម្បីទូទាត់ប្រាក់ បន្ទាប់ពីហាងបញ្ជាក់ចំនួនទឹកប្រាក់។</p>
+    <p>បន្ទាប់ពីបង់ប្រាក់ សូមផ្ញើបង្កាន់ដៃមកហាងតាម Telegram។</p>
+    <a class="btn" href="https://t.me/pu_poy" target="_blank" rel="noopener">ទាក់ទងតាម Telegram</a>
+  </div>
 </section>
 
 <footer>© 2026 TRENDY FASHION · Telegram: @pu_poy</footer>
 
+<!-- Gallery popup: customers can swipe through up to three photos for a product. -->
+<div class="gallery-modal" id="galleryModal" aria-hidden="true">
+  <div class="gallery-box" role="dialog" aria-modal="true" aria-label="រូបភាពផលិតផល">
+    <button class="gallery-close" id="galleryClose" type="button" aria-label="បិទ">×</button>
+    <img class="gallery-image" id="galleryImage" alt="រូបភាពផលិតផល">
+    <h3 class="gallery-title" id="galleryTitle"></h3>
+    <div class="gallery-controls">
+      <button id="galleryPrev" type="button" aria-label="រូបមុន">‹</button>
+      <span class="gallery-count" id="galleryCount">1 / 1</span>
+      <button id="galleryNext" type="button" aria-label="រូបបន្ទាប់">›</button>
+    </div>
+    <div class="gallery-actions">
+      <button id="downloadImage" type="button">រក្សាទុករូបភាពនេះ</button>
+      <button id="gallerySaveProduct" class="secondary" type="button">♡ រក្សាទុកផលិតផល</button>
+    </div>
+    <p class="gallery-hint">លើទូរស័ព្ទ អ្នកអាចអូសរូបទៅឆ្វេង ឬស្តាំ ដើម្បីមើលរូបបន្ទាប់។</p>
+  </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase.js"></script>
-
 <script>
 const list = document.getElementById("product-list");
+const galleryModal = document.getElementById("galleryModal");
+const galleryImage = document.getElementById("galleryImage");
+let products = [];
+let selectedCategory = "all";
+let savedOnly = false;
+let savedIds = loadSavedIds();
+let galleryProduct = null;
+let galleryIndex = 0;
+let touchStartX = 0;
 
+function loadSavedIds() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem("trendyFashionSavedProducts") || "[]");
+    return Array.isArray(parsed) ? parsed.map(String) : [];
+  } catch (_) { return []; }
+}
+function saveSavedIds() {
+  localStorage.setItem("trendyFashionSavedProducts", JSON.stringify(savedIds));
+}
 function showMessage(message) {
   list.replaceChildren();
   const p = document.createElement("p");
+  p.className = "empty";
   p.textContent = message;
   list.appendChild(p);
 }
+function productImages(product) {
+  const images = Array.isArray(product.image_urls) ? product.image_urls.filter(Boolean) : [];
+  if (images.length) return images.slice(0, 3);
+  return product.image_url ? [product.image_url] : [];
+}
+function isSaved(product) { return savedIds.includes(String(product.id)); }
+function toggleSaved(product) {
+  const id = String(product.id);
+  if (savedIds.includes(id)) savedIds = savedIds.filter(value => value !== id);
+  else savedIds.push(id);
+  saveSavedIds();
+  renderProducts();
+  updateGallerySaveButton();
+}
+function renderProducts() {
+  list.replaceChildren();
+  let visible = products.filter(product => {
+    const category = product.category || "men";
+    const categoryMatch = selectedCategory === "all" || category === selectedCategory;
+    const savedMatch = !savedOnly || isSaved(product);
+    return categoryMatch && savedMatch;
+  });
+  if (!visible.length) {
+    showMessage(savedOnly ? "អ្នកមិនទាន់បានរក្សាទុកផលិតផលទេ។" : "មិនទាន់មានផលិតផលក្នុងប្រភេទនេះទេ។");
+    return;
+  }
+  visible.forEach(product => {
+    const images = productImages(product);
+    const card = document.createElement("article");
+    card.className = "product";
+
+    const imageButton = document.createElement("button");
+    imageButton.type = "button";
+    imageButton.className = "product-image-button";
+    imageButton.setAttribute("aria-label", "ចុចមើលរូបភាព " + (product.name || "ផលិតផល"));
+    const photo = document.createElement("img");
+    photo.className = "photo";
+    photo.alt = product.name || "TRENDY FASHION";
+    photo.loading = "lazy";
+    if (images[0]) photo.src = images[0];
+    imageButton.appendChild(photo);
+    imageButton.addEventListener("click", () => openGallery(product, 0));
+
+    const title = document.createElement("h3");
+    title.textContent = product.name || "ផលិតផល TRENDY FASHION";
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = Number(product.price).toFixed(2) + " USD";
+
+    const hint = document.createElement("p");
+    hint.className = "gallery-hint";
+    hint.textContent = images.length > 1 ? images.length + " រូបភាព · ចុចដើម្បីអូសមើល" : "ចុចរូបភាពដើម្បីពង្រីក";
+
+    const actions = document.createElement("div");
+    actions.className = "product-actions";
+    const saveButton = document.createElement("button");
+    saveButton.type = "button";
+    saveButton.className = "save-button" + (isSaved(product) ? " saved" : "");
+    saveButton.textContent = isSaved(product) ? "♥ បានរក្សាទុក" : "♡ រក្សាទុកផលិតផល";
+    saveButton.addEventListener("click", () => toggleSaved(product));
+
+    const orderButton = document.createElement("button");
+    orderButton.type = "button";
+    orderButton.className = "order-button";
+    orderButton.textContent = "កម្មង់តាម Telegram";
+    orderButton.addEventListener("click", () => {
+      const message = `សួស្តី! ខ្ញុំចង់កម្មង់ ${product.name} តម្លៃ ${Number(product.price).toFixed(2)} USD ពី TRENDY FASHION។`;
+      window.open("https://t.me/pu_poy?text=" + encodeURIComponent(message), "_blank", "noopener");
+    });
+
+    actions.append(saveButton, orderButton);
+    card.append(imageButton, title, price, hint, actions);
+    list.appendChild(card);
+  });
+}
+function setCategory(category) {
+  savedOnly = false;
+  selectedCategory = category;
+  document.getElementById("productHeading").textContent = category === "men" ? "ខោអាវបុរស" : category === "women" ? "ខោអាវនារី" : "ផលិតផលរបស់យើង";
+  document.querySelectorAll("[data-category]").forEach(button => button.classList.toggle("active", button.dataset.category === category));
+  renderProducts();
+}
+document.querySelectorAll("[data-category]").forEach(button => {
+  button.addEventListener("click", () => setCategory(button.dataset.category));
+});
+document.getElementById("savedNav").addEventListener("click", () => {
+  savedOnly = true;
+  selectedCategory = "all";
+  document.getElementById("productHeading").textContent = "ផលិតផលដែលអ្នកបានរក្សាទុក";
+  document.querySelectorAll("[data-category]").forEach(button => button.classList.remove("active"));
+  renderProducts();
+});
+
+function openGallery(product, index) {
+  const images = productImages(product);
+  if (!images.length) return;
+  galleryProduct = product;
+  galleryIndex = Math.max(0, Math.min(index, images.length - 1));
+  updateGallery();
+  galleryModal.classList.add("open");
+  galleryModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+function closeGallery() {
+  galleryModal.classList.remove("open");
+  galleryModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  galleryProduct = null;
+}
+function updateGallery() {
+  if (!galleryProduct) return;
+  const images = productImages(galleryProduct);
+  galleryImage.src = images[galleryIndex];
+  galleryImage.alt = galleryProduct.name || "TRENDY FASHION";
+  document.getElementById("galleryTitle").textContent = galleryProduct.name || "ផលិតផល TRENDY FASHION";
+  document.getElementById("galleryCount").textContent = (galleryIndex + 1) + " / " + images.length;
+  document.getElementById("galleryPrev").disabled = images.length < 2;
+  document.getElementById("galleryNext").disabled = images.length < 2;
+  updateGallerySaveButton();
+}
+function moveGallery(step) {
+  if (!galleryProduct) return;
+  const images = productImages(galleryProduct);
+  galleryIndex = (galleryIndex + step + images.length) % images.length;
+  updateGallery();
+}
+function updateGallerySaveButton() {
+  const button = document.getElementById("gallerySaveProduct");
+  if (!galleryProduct) return;
+  button.textContent = isSaved(galleryProduct) ? "♥ បានរក្សាទុក" : "♡ រក្សាទុកផលិតផល";
+}
+async function downloadCurrentImage() {
+  if (!galleryProduct) return;
+  const url = productImages(galleryProduct)[galleryIndex];
+  try {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Image download failed");
+    const blob = await response.blob();
+    const objectUrl = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = objectUrl;
+    anchor.download = "trendy-fashion-" + String(galleryProduct.id) + "-" + (galleryIndex + 1) + ".jpg";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+  } catch (error) {
+    window.open(url, "_blank", "noopener");
+    alert("រូបភាពបានបើកក្នុងផ្ទាំងថ្មី។ សូមចុចសង្កត់លើរូបភាព រួចជ្រើសរើសរក្សាទុករូបភាព។");
+  }
+}
+document.getElementById("galleryClose").addEventListener("click", closeGallery);
+document.getElementById("galleryPrev").addEventListener("click", () => moveGallery(-1));
+document.getElementById("galleryNext").addEventListener("click", () => moveGallery(1));
+document.getElementById("downloadImage").addEventListener("click", downloadCurrentImage);
+document.getElementById("gallerySaveProduct").addEventListener("click", () => { if (galleryProduct) toggleSaved(galleryProduct); });
+galleryModal.addEventListener("click", event => { if (event.target === galleryModal) closeGallery(); });
+galleryImage.addEventListener("touchstart", event => { touchStartX = event.changedTouches[0].screenX; }, {passive:true});
+galleryImage.addEventListener("touchend", event => {
+  const delta = event.changedTouches[0].screenX - touchStartX;
+  if (Math.abs(delta) > 45) moveGallery(delta < 0 ? 1 : -1);
+}, {passive:true});
+document.addEventListener("keydown", event => {
+  if (!galleryModal.classList.contains("open")) return;
+  if (event.key === "Escape") closeGallery();
+  if (event.key === "ArrowRight") moveGallery(1);
+  if (event.key === "ArrowLeft") moveGallery(-1);
+});
 
 async function loadProducts() {
   showMessage("កំពុងទាញយកផលិតផល...");
-
   try {
     const { data, error } = await supabaseClient
       .from("products")
-      .select("id, name, price, image_url")
+      .select("id, name, price, image_url, image_urls, category")
       .eq("active", true)
       .order("created_at", { ascending: false });
-
     if (error) throw error;
-
-    list.replaceChildren();
-
-    if (!data || data.length === 0) {
+    products = Array.isArray(data) ? data : [];
+    if (!products.length) {
       showMessage("មិនទាន់មានផលិតផលទេ។");
       return;
     }
-
-    data.forEach(product => {
-      const card = document.createElement("article");
-      card.className = "product";
-
-      const photo = document.createElement("img");
-      photo.className = "photo";
-      photo.alt = product.name || "TRENDY FASHION";
-
-      if (product.image_url) {
-        photo.src = product.image_url;
-      } else {
-        photo.alt = "មិនទាន់មានរូបភាព";
-      }
-
-      const name = document.createElement("h3");
-      name.textContent = product.name;
-
-      const price = document.createElement("div");
-      price.className = "price";
-      price.textContent = Number(product.price).toFixed(2) + " USD";
-
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = "កម្មង់តាម Telegram";
-
-      button.onclick = () => {
-        const message = `សួស្តី! ខ្ញុំចង់កម្មង់ ${product.name} តម្លៃ ${Number(product.price).toFixed(2)} USD ពី TRENDY FASHION។`;
-        window.open(
-          "https://t.me/pu_poy?text=" + encodeURIComponent(message),
-          "_blank"
-        );
-      };
-
-      card.append(photo, name, price, button);
-      list.appendChild(card);
-    });
-
+    renderProducts();
   } catch (error) {
     console.error("Product loading error:", error);
     showMessage("មិនអាចទាញយកផលិតផលបានទេ។ សូមព្យាយាមម្តងទៀត។");
   }
 }
-
 loadProducts();
 </script>
 </body>

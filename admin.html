@@ -1,66 +1,188 @@
 <!doctype html>
 <html lang="km">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRENDY FASHION Admin</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f4f4f4;margin:0;padding:20px;color:#171717}
-main{max-width:700px;margin:auto;background:white;padding:22px;border-radius:12px}
-input,button{display:block;width:100%;box-sizing:border-box;padding:12px;margin:10px 0}
+*{box-sizing:border-box}
+body{font-family:Arial,"Noto Sans Khmer",sans-serif;background:#f4f4f4;margin:0;padding:16px;color:#171717}
+main{max-width:760px;margin:18px auto;background:white;padding:22px;border-radius:12px}
+input,button,select{display:block;width:100%;box-sizing:border-box;padding:12px;margin:10px 0;font:inherit}
+input,select{border:1px solid #ccc;border-radius:6px;background:#fff}
 button{background:#111827;color:white;border:0;border-radius:7px;cursor:pointer}
-.item{border-top:1px solid #ddd;padding:12px 0}.danger{background:#a11}
+button:disabled{opacity:.6;cursor:wait}
+.item{border-top:1px solid #ddd;padding:14px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.item img{width:68px;height:78px;object-fit:contain;background:#f7f4ee;border-radius:5px}
+.item strong{flex:1;min-width:170px}
+.danger{background:#a11;width:auto;min-width:90px}
+.help{color:#666;font-size:13px;line-height:1.6}
+.preview{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.preview img{width:78px;height:90px;object-fit:contain;background:#f7f4ee;border:1px solid #ddd;border-radius:6px}
+.status{font-size:14px;line-height:1.6;white-space:pre-wrap}
+@media(max-width:520px){main{padding:16px}.item{align-items:flex-start}.item strong{min-width:120px}}
 </style>
 </head>
-<body><main>
+<body>
+<main>
 <h1>TRENDY FASHION — Admin</h1>
 <section id="login">
-<h2>ចូលគណនីម្ចាស់ហាង</h2>
-<input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
-<button id="signIn">ចូលប្រើ</button>
-<p id="loginMsg"></p>
+  <h2>ចូលគណនីម្ចាស់ហាង</h2>
+  <input id="email" type="email" placeholder="Email" autocomplete="username">
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+  <button id="signIn" type="button">ចូលប្រើ</button>
+  <p id="loginMsg" class="status"></p>
 </section>
 <section id="panel" hidden>
-<button id="signOut">ចាកចេញ</button>
-<h2>បន្ថែមផលិតផល</h2>
-<input id="name" placeholder="ឈ្មោះផលិតផល">
-<input id="price" type="number" step="0.01" placeholder="តម្លៃ (USD)">
-<input id="photo" type="file" accept="image/*">
-<button id="add">រក្សាទុកផលិតផល</button>
-<p id="msg"></p><h2>ផលិតផល</h2><div id="items"></div>
+  <button id="signOut" type="button">ចាកចេញ</button>
+  <h2>បន្ថែមផលិតផល</h2>
+  <label for="name">ឈ្មោះផលិតផល</label>
+  <input id="name" placeholder="ឈ្មោះផលិតផល">
+  <label for="price">តម្លៃ (USD)</label>
+  <input id="price" type="number" step="0.01" min="0.01" placeholder="តម្លៃ (USD)">
+  <label for="category">ប្រភេទផលិតផល</label>
+  <select id="category">
+    <option value="men">ខោអាវបុរស</option>
+    <option value="women">ខោអាវនារី</option>
+  </select>
+  <label for="photos">រូបភាពផលិតផល (អាចជ្រើស ១–៣ រូប)</label>
+  <input id="photos" type="file" accept="image/*" multiple>
+  <p class="help">សូមជ្រើសរូបភាព ២ ឬ ៣ សន្លឹកសម្រាប់ផលិតផលមួយ ដូចជា រូបខាងមុខ ខាងក្រោយ និងរូបពាក់ជាក់ស្តែង។ អតិបរមា ៣ រូប។</p>
+  <div class="preview" id="preview"></div>
+  <button id="add" type="button">រក្សាទុកផលិតផល</button>
+  <p id="msg" class="status"></p>
+  <h2>ផលិតផលដែលបានបញ្ចូល</h2>
+  <div id="items"></div>
 </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase.js"></script>
 <script>
-const $=id=>document.getElementById(id);
-async function refresh(){
- const {data,error}=await supabaseClient.from('products').select('*').order('created_at',{ascending:false});
- if(error){$('items').textContent=error.message;return;}
- $('items').innerHTML='';
- data.forEach(p=>{
-  const d=document.createElement('div');d.className='item';
-  const t=document.createElement('strong');t.textContent=p.name+' — '+p.price+' USD';d.appendChild(t);
-  const b=document.createElement('button');b.className='danger';b.textContent='លុប';b.onclick=async()=>{const r=await supabaseClient.from('products').delete().eq('id',p.id);if(r.error)alert(r.error.message);else refresh();};d.appendChild(b);$('items').appendChild(d);
- });
+const $ = id => document.getElementById(id);
+let previewUrls = [];
+function clearPreview() {
+  previewUrls.forEach(url => URL.revokeObjectURL(url));
+  previewUrls = [];
+  $("preview").replaceChildren();
 }
-async function showSession(){
- const {data}=await supabaseClient.auth.getSession();const logged=!!data.session;
- $('login').hidden=logged;$('panel').hidden=!logged;if(logged)refresh();
+function showPreview() {
+  clearPreview();
+  const files = Array.from($("photos").files || []);
+  if (files.length > 3) {
+    $("msg").textContent = "សូមជ្រើសរើសរូបភាពមិនលើសពី ៣ សន្លឹក។";
+    $("photos").value = "";
+    return;
+  }
+  files.forEach(file => {
+    const url = URL.createObjectURL(file);
+    previewUrls.push(url);
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "រូបភាពមើលជាមុន";
+    $("preview").appendChild(img);
+  });
+  $("msg").textContent = files.length ? "បានជ្រើសរើស " + files.length + " រូបភាព។" : "";
 }
-$('signIn').onclick=async()=>{const {error}=await supabaseClient.auth.signInWithPassword({email:$('email').value,password:$('password').value});$('loginMsg').textContent=error?error.message:'បានចូលគណនី';if(!error)showSession();};
-$('signOut').onclick=async()=>{await supabaseClient.auth.signOut();showSession();};
-$('add').onclick=async()=>{
- const name=$('name').value.trim(),price=Number($('price').value),file=$('photo').files[0];
- if(!name||!Number.isFinite(price)){ $('msg').textContent='សូមបញ្ចូលឈ្មោះ និងតម្លៃ';return;}
- let image_url=null;
- if(file){
-  const path=Date.now()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
-  const up=await supabaseClient.storage.from('product-images').upload(path,file);
-  if(up.error){$('msg').textContent=up.error.message;return;}
-  image_url=supabaseClient.storage.from('product-images').getPublicUrl(path).data.publicUrl;
- }
- const {error}=await supabaseClient.from('products').insert({name,price,image_url,active:true});
- $('msg').textContent=error?error.message:'បានរក្សាទុក';if(!error){$('name').value='';$('price').value='';$('photo').value='';refresh();}
-};
+async function refresh() {
+  const { data, error } = await supabaseClient.from("products").select("id,name,price,image_url,image_urls,category,active").order("created_at", {ascending:false});
+  if (error) { $("items").textContent = error.message; return; }
+  $("items").replaceChildren();
+  (data || []).forEach(product => {
+    const row = document.createElement("div");
+    row.className = "item";
+    const photos = Array.isArray(product.image_urls) && product.image_urls.length ? product.image_urls : (product.image_url ? [product.image_url] : []);
+    if (photos[0]) {
+      const img = document.createElement("img");
+      img.src = photos[0];
+      img.alt = product.name || "រូបភាពផលិតផល";
+      row.appendChild(img);
+    }
+    const info = document.createElement("strong");
+    info.textContent = (product.name || "ផលិតផល") + " — " + Number(product.price).toFixed(2) + " USD · " + (product.category === "women" ? "ខោអាវនារី" : "ខោអាវបុរស") + " · " + photos.length + " រូប";
+    row.appendChild(info);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "danger";
+    remove.textContent = "លុប";
+    remove.addEventListener("click", async () => {
+      if (!confirm("តើអ្នកប្រាកដថាចង់លុបផលិតផលនេះមែនទេ?")) return;
+      const result = await supabaseClient.from("products").delete().eq("id", product.id);
+      if (result.error) alert(result.error.message);
+      else refresh();
+    });
+    row.appendChild(remove);
+    $("items").appendChild(row);
+  });
+}
+async function showSession() {
+  const { data, error } = await supabaseClient.auth.getSession();
+  if (error) $("loginMsg").textContent = error.message;
+  const logged = !!data.session;
+  $("login").hidden = logged;
+  $("panel").hidden = !logged;
+  if (logged) refresh();
+}
+$("signIn").addEventListener("click", async () => {
+  const { error } = await supabaseClient.auth.signInWithPassword({email:$ ("email").value, password:$ ("password").value});
+  $("loginMsg").textContent = error ? error.message : "បានចូលគណនី";
+  if (!error) showSession();
+});
+$("signOut").addEventListener("click", async () => {
+  await supabaseClient.auth.signOut();
+  showSession();
+});
+$("photos").addEventListener("change", showPreview);
+$("add").addEventListener("click", async () => {
+  const name = $("name").value.trim();
+  const price = Number($("price").value);
+  const category = $("category").value;
+  const files = Array.from($("photos").files || []);
+  if (!name || !Number.isFinite(price) || price <= 0) {
+    $("msg").textContent = "សូមបញ្ចូលឈ្មោះផលិតផល និងតម្លៃឱ្យបានត្រឹមត្រូវ។";
+    return;
+  }
+  if (files.length < 1 || files.length > 3) {
+    $("msg").textContent = "សូមជ្រើសរើសរូបភាពចំនួន ១ ដល់ ៣ សន្លឹក។";
+    return;
+  }
+  const addButton = $("add");
+  addButton.disabled = true;
+  addButton.textContent = "កំពុងរក្សាទុក...";
+  $("msg").textContent = "កំពុងផ្ទុករូបភាព...";
+  try {
+    const imageUrls = [];
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const path = Date.now() + "-" + i + "-" + safeName;
+      const upload = await supabaseClient.storage.from("product-images").upload(path, file);
+      if (upload.error) throw upload.error;
+      const publicUrl = supabaseClient.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+      imageUrls.push(publicUrl);
+    }
+    const { error } = await supabaseClient.from("products").insert({
+      name,
+      price,
+      category,
+      image_url: imageUrls[0] || null,
+      image_urls: imageUrls,
+      active: true
+    });
+    if (error) throw error;
+    $("msg").textContent = "បានរក្សាទុកផលិតផល និងរូបភាពចំនួន " + imageUrls.length + " សន្លឹករួចរាល់!";
+    $("name").value = "";
+    $("price").value = "";
+    $("photos").value = "";
+    clearPreview();
+    await refresh();
+  } catch (error) {
+    $("msg").textContent = "មានបញ្ហា៖ " + (error.message || "មិនអាចរក្សាទុកបានទេ");
+  } finally {
+    addButton.disabled = false;
+    addButton.textContent = "រក្សាទុកផលិតផល";
+  }
+});
 showSession();
-</script></body></html>
+</script>
+</body>
+</html>
